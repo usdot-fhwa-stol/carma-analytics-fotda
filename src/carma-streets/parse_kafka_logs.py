@@ -151,6 +151,7 @@ def parse_spat_to_csv(inputfile: Path, outputfile: Path, simulation: bool=False)
                     msg.json_message['intersections'][0]['states']])
             except Exception as e:
                 print(f'Error {e} occurred while writing csv entry for kafka message {msg.json_message}. Skipping message.')
+                skipped_messages += 1
         if skipped_messages == 0 :
             print('Finished writing all entries successfully')
         else:
@@ -177,6 +178,7 @@ def parse_timesync_to_csv(inputfile: Path, outputfile: Path):
                 csv_writer.writerow([msg.created_time, msg.json_message['timestep'], msg.json_message['seq']])
             except Exception as e:
                 print(f'Error {e} occurred while writing csv entry for kafka message {msg.json_message}. Skipping message.')
+                skipped_messages += 1
         if skipped_messages == 0 :
             print('Finished writing all entries successfully')
         else:
@@ -204,6 +206,7 @@ def parse_map_to_csv(inputfile: Path, outputfile: Path):
                 csv_writer.writerow([msg.created_time, msg.json_message['metadata']['timestamp'], msg.json_message['map_data']])
             except Exception as e:
                 print(f'Error {e} occurred while writing csv entry for kafka message {msg.json_message}. Skipping message.')
+                skipped_messages += 1
         if skipped_messages == 0 :
             print('Finished writing all entries successfully')
         else:
@@ -271,7 +274,8 @@ def parse_sdsm_to_csv(inputfile: Path, outputfile: Path, simulation: bool = Fals
                     msg.json_message['ref_pos']['elevation'],
                     msg.json_message['objects']])
             except Exception as e:
-                print(f'Error {e.msgs} occurred while writing csv entry for kafka message {msg.json_message}. Skipping message.')
+                print(f'Error {e} occurred while writing csv entry for kafka message {msg.json_message}. Skipping message.')
+                skipped_messages += 1
         if skipped_messages == 0 :
             print('Finished writing all entries successfully')
         else:
@@ -309,7 +313,8 @@ def parse_detected_object_to_csv(inputfile: Path, outputfile: Path):
                     msg.json_message['position']['y'],
                     msg.json_message['position']['z']])
             except Exception as e:
-                print(f'Error {e.msgs} occurred while writing csv entry for kafka message {msg.json_message}. Skipping message.')
+                print(f'Error {e} occurred while writing csv entry for kafka message {msg.json_message}. Skipping message.')
+                skipped_messages += 1
         if skipped_messages == 0 :
             print('Finished writing all entries successfully')
         else:
